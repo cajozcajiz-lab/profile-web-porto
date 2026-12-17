@@ -1,0 +1,58 @@
+ /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c2d26;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e5a4d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4A373;
+    }
+
+    /* Subtle image hover zoom */
+    .img-zoom-container {
+      overflow: hidden;
+    }
+    .img-zoom-container img {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-zoom-container:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Glow backdrop */
+    .hero-glow {
+      background: radial-gradient(circle at 60% 40%, rgba(212, 163, 115, 0.18), rgba(12, 45, 38, 0) 65%);
+    }
+
+    /* Section snap navigation active indicator */
+    .slide-dot.active {
+      width: 28px;
+      background-color: #D4A373;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 650ms ease,
+        transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
